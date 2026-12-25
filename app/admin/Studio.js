@@ -61,15 +61,15 @@ export default function Studio({initial}){
  wait(true);say('Preparing photo…')
  try{edit(k,await upload(file,say));say('Photo ready. Save your draft.')}catch(e){say(e.message)}finally{wait(false)}
  }
- if(preview)return <><div className="studio back"><button onClick={()=>{show(false);window.scrollTo(0,0)}}>← Back to editing</button></div><Site data={published(data)}/></>
+ if(preview)return <><div className="studio back"><button onClick={()=>{show(false);window.scrollTo(0,0)}}>Back to editing</button></div><Site data={published(data)}/></>
  return <main className="studio">
  <fieldset disabled={busy}>
- {tab?<button onClick={()=>navigate(multi&&item?tab:'')}>← {multi&&item?titles[tab]:'Home'}</button>:<span className="font-mono-label">JAS · Private</span>}
+ {tab?<button onClick={()=>navigate(multi&&item?tab:'')}>Back to {multi&&item?titles[tab]:'Home'}</button>:<span className="font-mono-label">JAS · Private</span>}
  <h1>{titles[tab]||'Welcome, Jaber'}</h1>
  {!tab&&<>
  <p>Live · {site.published_at?new Date(site.published_at).toISOString().slice(0,10):'Original publication'}</p>
  <p>{summary.wins} wins · {summary.podiums} overall podiums in preview</p>
- <button className="primary" disabled={!!error} onClick={()=>{show(true);window.scrollTo(0,0)}}>Preview website ↗</button>
+ <button className="primary" disabled={!!error} onClick={()=>{show(true);window.scrollTo(0,0)}}>Preview website</button>
  <div className="shortcuts">{Object.entries(titles).map(([k,t])=><button key={k} onClick={()=>navigate(k)}>{t}</button>)}</div>
  <details><summary>Recent versions</summary>{site.history.map(h=><button key={h.version} disabled={dirty} onClick={()=>send('restore',h.version)}>Restore #{h.version} · {new Date(h.saved).toISOString().slice(0,16)} UTC</button>)}</details>
  <button className="publish" disabled={dirty||!site.dirty||!!error} onClick={()=>send('publish')}>Publish changes</button>
@@ -92,7 +92,7 @@ export default function Studio({initial}){
  {!!batch.length&&<button disabled={batch.some(x=>x.error)} onClick={()=>{if(confirm('Add these reviewed entries to the draft only?')){update([...rows,...batch.map(x=>x.row)]);review([])}}}>Approve import to draft</button>}
  </details>}
  <input type="search" aria-label="Filter entries" placeholder="Search entries or archived" value={query} onChange={e=>filter(e.target.value)}/>
- <button onClick={()=>sort(!reverse)}>Reverse order ↕</button>
+ <button onClick={()=>sort(!reverse)}>Reverse order</button>
  {rows.map((x,i)=>({x,i})).sort((a,b)=>reverse?b.i-a.i:a.i-b.i).filter(({x})=>[x.season,x.series,x.circuit,x.name,x.date,x.title,x.alt,x.archived?'archived':'',x.status,x.review].join(' ').toLowerCase().includes(query.toLowerCase())).map(({x,i})=>
  <button className="entry" key={i} onClick={()=>navigate(tab,i)}>{x.src&&<img src={x.src} alt=""/>}
  {tab==='results'?<>{x.circuit||'New race'} · R{x.round} · {x.finish?'P'+x.finish:x.status}<small>{x.series} {x.season} · {x.review}</small></>:x.title||x.alt||x.name||'New entry'}

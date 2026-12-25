@@ -51,12 +51,12 @@ export default function Results({results}) {
  <h2 className="font-display text-5xl md:text-7xl my-6">{rows.filter(x=>x.finish===1).map(x=>x.circuit).join(' / ')||selected}</h2>
  <p>Overall · {t.wins} wins · {t.podiums} podiums · {t.points??'—'} pts</p>
  <p>Rookie / class · {t.classWins} wins · {t.classPodiums} podiums · {t.classPoints??'—'} pts</p>
- {year===2026&&selected==='British F4'&&<a className="inline-block py-4 underline" href="https://fiaformula4.com/standings/">Championship P11 · Rookie Cup P3 ↗</a>}
+ {year===2026&&selected==='British F4'&&<a className="inline-block py-4 underline" href="https://fiaformula4.com/standings/">Championship P11 · Rookie Cup P3</a>}
  <table className="timing"><thead><tr>{['Round','Circuit','Grid','Overall','Class','Points','Source'].map(s=><th key={s}>{s}</th>)}</tr></thead>
  <tbody>{rows.map(r=><tr key={r.round}><td>R{r.round}</td><td>{r.circuit} · Race {r.race}<small>{r.date} · {r.team} #{r.number}</small></td>
- <td data-label="Grid">{r.gridSource?<a href={r.gridSource}>{r.grid} ↗</a>:r.grid??'—'}</td><td data-label="Overall" className={r.finish===1?'winner':''}>{r.finish?'P'+r.finish:r.status}</td>
+ <td data-label="Grid">{r.gridSource?<a href={r.gridSource}>{r.grid}</a>:r.grid??'—'}</td><td data-label="Overall" className={r.finish===1?'winner':''}>{r.finish?'P'+r.finish:r.status}</td>
  <td data-label="Class">{r.rookie?'P'+r.rookie:'—'}</td><td data-label="Points">{r.points??'—'}</td>
- <td><a href={r.source}>Result ↗</a><small>Verified {r.verified}</small></td></tr>)}</tbody></table>
+ <td><a href={r.source}>Result</a><small>Verified {r.verified}</small></td></tr>)}</tbody></table>
  <p className="mt-5 text-sm">NC = not classified · DNF = did not finish · — = unavailable or not applicable</p>
- {year===2026&&selected==='British F4'&&<a className="inline-block py-4 underline" href="https://www.tsl-timing.com/file/?f=TOCA%2F2026%2F264103ptsbf4.pdf">Season points sheet ↗</a>}
+ {year===2026&&selected==='British F4'&&<a className="inline-block py-4 underline" href="https://www.tsl-timing.com/file/?f=TOCA%2F2026%2F264103ptsbf4.pdf">Season points sheet</a>}
  </div></section>)}

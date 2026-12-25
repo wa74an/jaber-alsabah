@@ -117,7 +117,7 @@ export default function Hero({driver,tagline}) {
           transition={{ delay: 1.8, duration: 0.8 }}
           className="flex flex-wrap items-center gap-5"
         >
-          <p className="text-base md:text-lg max-w-xl" style={{ color: 'var(--grey-light)' }}>
+          <p className="text-base md:text-lg max-w-xl" style={{ color: 'white', textWrap: 'balance', textShadow: '0 1px 5px #060d1f' }}>
             {tagline}
           </p>
         </motion.div>

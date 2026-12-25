@@ -12,7 +12,7 @@ function Stories({items,id}){
  if(!items.length)return null
  return <section className="stories" id={id}><h2 className="font-display">{id}</h2>
  {items.map((x,i)=><article key={i}><div className="font-mono-label">{x.date||x.year||'Karting'}<br/>{[x.series,x.team].filter(Boolean).join(' · ')}</div>
- <div>{x.photo&&<img loading="lazy" src={x.photo} alt={x.title}/>}<h3>{x.title}</h3><p>{x.body}</p>{x.link&&<a href={x.link} target="_blank" rel="noreferrer">{id==='career'?'Source':'Read more'} ↗</a>}</div></article>)}</section>
+ <div>{x.photo&&<img loading="lazy" src={x.photo} alt={x.title}/>}<h3>{x.title}</h3><p>{x.body}</p>{x.link&&<a href={x.link} target="_blank" rel="noreferrer">{id==='career'?'Source':'Read more'}</a>}</div></article>)}</section>
 }
 export default function Site({data}){
  const {profile:p,contact,career,gallery,partners,results,settings,news}=data

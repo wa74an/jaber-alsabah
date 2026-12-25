@@ -64,7 +64,7 @@ export default function Nav({driver,links}) {
             </a>
           </div>
 
-          <a href={driver.instagram} className="lg:hidden font-mono-label p-3">Instagram ↗</a><button aria-expanded={open}
+          <a href={driver.instagram} className="lg:hidden font-mono-label p-3 underline underline-offset-4">Instagram</a><button aria-expanded={open}
             aria-label={open ? 'Close menu' : 'Open menu'}
             onClick={() => setOpen((v) => !v)}
             className="lg:hidden flex flex-col justify-center items-end w-11 h-11 gap-[5px]"

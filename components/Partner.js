@@ -58,5 +58,5 @@ export default function Partner({contact,settings,partners}) {
         </motion.a>
 
         {contact.phone&&<a className="block p-4" href={'tel:'+contact.phone}>{contact.phone}</a>}
- {contact.social&&<a className="block p-4" href={contact.social}>More links ↗</a>}
+ {contact.social&&<a className="block p-4" href={contact.social}>More links</a>}
  <div className="flex flex-wrap justify-center gap-8 mt-8">{partners.map((p,i)=><a href={p.link} key={i}><img className="h-16 max-w-44 object-contain" src={p.logo} alt={p.name}/></a>)}</div></div></section>)}

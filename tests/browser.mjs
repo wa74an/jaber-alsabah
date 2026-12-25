@@ -1,5 +1,5 @@
 import {spawn} from 'node:child_process'
-import {writeFileSync} from 'node:fs'
+import {writeFileSync,readFileSync} from 'node:fs'
 import {build} from 'esbuild'
 import assert from 'node:assert/strict'
 import chromium from '@sparticuz/chromium'
@@ -32,6 +32,10 @@ try{
  await page.waitForURL('**/login')
  console.log('Anonymous dashboard, media and publication denied')
  const bundle=await build({stdin:{contents:"import React from 'react'; import {createRoot} from 'react-dom/client';import Studio from './app/admin/Studio';import {seed} from './data/content';import {validate} from './lib/model.mjs';if(validate(seed))throw Error(validate(seed));createRoot(document.getElementById('fixture')).render(<Studio initial={{draft:seed,version:1,history:[]}}/>)",resolveDir:process.cwd(),loader:'jsx'},bundle:true,loader:{'.js':'jsx'},write:false,jsx:'automatic',define:{'process.env.NODE_ENV':'"production"'}})
+ for(const id of ['mobile','results-mobile','desktop','results-desktop']){
+ const file='public/check-'+id
+ writeFileSync(file+'.html','<meta name="robots" content="noindex"><img src="data:image/jpeg;base64,'+readFileSync(file+'.jpg').toString('base64')+'">')
+ }
  await page.evaluate(()=>{document.body.innerHTML='<div id="fixture"></div>'})
  await page.addScriptTag({content:bundle.outputFiles[0].text})
  const click=name=>page.getByRole('button',{name,exact:true}).first().click({timeout:4000})

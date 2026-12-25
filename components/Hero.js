@@ -91,7 +91,7 @@ export default function Hero({driver,tagline}) {
           </span>
         </motion.div>
 
-        <h1
+        <h1 aria-label={driver.name}
           className="font-display leading-[0.85] tracking-tight"
           style={{ fontSize: Math.min(14,140/Math.max(driver.firstName.length,driver.lastName.length))+'vw' }}
         >

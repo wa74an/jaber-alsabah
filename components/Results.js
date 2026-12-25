@@ -54,7 +54,7 @@ export default function Results({results}) {
  {year===2026&&selected==='British F4'&&<a className="inline-block py-4 underline" href="https://fiaformula4.com/standings/">Championship P11 · Rookie Cup P3 ↗</a>}
  <table className="timing"><thead><tr>{['Round','Circuit','Grid','Overall','Class','Points','Source'].map(s=><th key={s}>{s}</th>)}</tr></thead>
  <tbody>{rows.map(r=><tr key={r.round}><td>R{r.round}</td><td>{r.circuit} · Race {r.race}<small>{r.date} · {r.team} #{r.number}</small></td>
- <td data-label="Grid">{r.grid??'—'}</td><td data-label="Overall" className={r.finish===1?'winner':''}>{r.finish?'P'+r.finish:r.status}</td>
+ <td data-label="Grid">{r.gridSource?<a href={r.gridSource}>{r.grid} ↗</a>:r.grid??'—'}</td><td data-label="Overall" className={r.finish===1?'winner':''}>{r.finish?'P'+r.finish:r.status}</td>
  <td data-label="Class">{r.rookie?'P'+r.rookie:'—'}</td><td data-label="Points">{r.points??'—'}</td>
  <td><a href={r.source}>Result ↗</a><small>Verified {r.verified}</small></td></tr>)}</tbody></table>
  <p className="mt-5 text-sm">NC = not classified · DNF = did not finish · — = unavailable or not applicable</p>

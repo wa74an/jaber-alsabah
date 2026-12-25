@@ -1,4 +1,5 @@
 'use client';
+import Image from 'next/image'
 import { useEffect, useRef, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 
@@ -97,7 +98,7 @@ export default function Gallery({gallery}) {
               className={`relative group overflow-hidden ${spanClass[g.span]}`}
               style={{ height: g.span === 'tall' ? '100%' : '100%' }}
             >
-              <img
+              <Image width={1200} height={900} unoptimized={g.src.startsWith('/media/')} sizes="(max-width:768px) 100vw, 55vw"
                 loading="lazy" src={g.src}
                 alt={g.alt}
                 className="absolute inset-0 w-full h-[120%] object-cover transition-transform duration-700 group-hover:scale-105"
@@ -124,6 +125,7 @@ export default function Gallery({gallery}) {
             className="fixed inset-0 z-[9998] flex items-center justify-center p-6 md:p-12"
             style={{ background: 'rgba(6,13,31,0.95)', backdropFilter: 'blur(8px)' }}
           >
+            <button autoFocus aria-label="Close photo" className="absolute top-4 right-4 p-4 text-2xl">×</button>
             <motion.img
               initial={{ scale: 0.9, opacity: 0 }}
               animate={{ scale: 1, opacity: 1 }}

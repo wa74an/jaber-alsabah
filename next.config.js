@@ -1,6 +1,1 @@
-/** @type {import('next').NextConfig} */
-const nextConfig = {
-  reactStrictMode: true,
-};
-
-module.exports = nextConfig;
+module.exports={reactStrictMode:true,serverExternalPackages:['pg','sharp'],async headers(){return ['/admin/:path*','/api/studio/:path*','/login/:path*'].map(source=>({source,headers:[{key:'X-Robots-Tag',value:'noindex, nofollow'},{key:'Cache-Control',value:'private, no-store'},{key:'Content-Security-Policy',value:"frame-ancestors 'none'; base-uri 'self'; object-src 'none'"},{key:'Referrer-Policy',value:'no-referrer'}]}))}}

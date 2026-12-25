@@ -4,7 +4,7 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "build": "npm test && next build",
+    "build": "npm test && next build && node tests/browser.mjs",
     "start": "next start",
     "lint": "next lint",
     "test": "node --test tests/*.test.mjs"
@@ -25,6 +25,9 @@
     "postcss": "^8.4.47",
     "autoprefixer": "^10.4.20",
     "eslint": "^8.57.1",
-    "eslint-config-next": "^15.5.31"
+    "eslint-config-next": "^15.5.31",
+    "@sparticuz/chromium": "^138.0.2",
+    "playwright-core": "^1.53.2",
+    "esbuild": "^0.25.12"
   }
 }

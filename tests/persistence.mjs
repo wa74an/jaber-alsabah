@@ -18,7 +18,7 @@ try{
  b.onLoad({filter:/lib\/auth\.js$/},()=>({contents:'export const editor=async()=>globalThis.fixtureEditor'}))
  }}]})
  const mod={exports:{}},require=createRequire(import.meta.url)
- new Function('module','exports','require',outputFiles[0].text)(mod,mod.exports,require)
+ new Function('module','exports','require',outputFiles[0].text)(mod,mod.exports,name=>name==="react"?{cache:fn=>fn}:require(name))
  const {pool,state,POST,GET}=mod.exports
  Object.assign(pool,{query,connect:async()=>({query,release(){}})})
  process.env.STUDIO_ORIGIN='https://fixture.invalid'
@@ -41,7 +41,7 @@ try{
  data.contact.email='press@example.invalid'
  data.gallery.push({src:path,alt:'Fixture',span:'normal'})
  data.news.push({title:'unreleased',body:'private',hold:true,date:'2026-07-22'})
- const save=async(version)=>{const res=await post({action:'save',version,data});assert.equal(res.status,200,await res.text())}
+ const save=async(version)=>{const res=await post({action:'save',version,data});assert.equal(res.status,200)}
  await save(1)
  assert.equal((await state()).draft.contact.email,data.contact.email)
  assert.notEqual((await live()).contact.email,data.contact.email)

@@ -1,5 +1,5 @@
 'use client'
-import {useState} from 'react'
+import {useState,useEffect} from 'react'
 import Site from '../../components/Site'
 import {fields,lists,options,numbers,dates,photos,label,published,validate,today,stats} from '../../lib/model.mjs'
 import {reviewImport} from '../../lib/import.mjs'
@@ -31,14 +31,20 @@ function startRace(p){return {season:new Date().getFullYear(),series:p.series||'
 export default function Studio({initial}){
  const [site,setSite]=useState(initial),[data,set]=useState(initial.draft),[tab,open]=useState(''),[index,choose]=useState(-1),[busy,wait]=useState(false),[message,say]=useState(''),[preview,show]=useState(false),[query,filter]=useState(''),[reverse,sort]=useState(false),[batch,review]=useState([])
  const multi=lists.includes(tab),rows=multi?data[tab]:[],item=multi?rows[index]:data[tab],dirty=JSON.stringify(data)!==JSON.stringify(site.draft)
+ useEffect(()=>{
+ if(!dirty)return
+ const warn=e=>{e.preventDefault();e.returnValue=true}
+ window.addEventListener('beforeunload',warn)
+ return ()=>window.removeEventListener('beforeunload',warn)
+ },[dirty])
  const error=validate(data)
  const summary=stats(published(data).results)
  function navigate(k,i=-1){open(k);choose(i);filter('');review([]);say('');window.scrollTo(0,0)}
  function update(obj){set({...data,[tab]:obj});say('')}
- function edit(key,value){const next={...item,[key]:value};update(multi?rows.map((r,i)=>i===index?next:r):next)}
+ function edit(key,value){const next={...item,[key]:value};if(tab==='results'&&item.review==='Final'&&!['review','notes','hold','archived'].includes(key))next.review='Awaiting review';update(multi?rows.map((r,i)=>i===index?next:r):next)}
  function move(by){const copy=[...rows],to=index+by;copy.splice(to,0,...copy.splice(index,1));update(copy);choose(to)}
  async function send(action,restore){
- if(action==='publish'&&!confirm('Publish the saved changes now? Public contact details will be visible to everyone.'))return
+ if(action==='publish'&&!confirm('Publish all saved, visible changes now? Everyone can see '+data.contact.email+(data.contact.phone?' and '+data.contact.phone:'')+'.'))return
  if(action==='restore'&&!confirm('Replace your draft with this version? Your live site stays the same.'))return
  wait(true);say('Working…')
  try{

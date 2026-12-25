@@ -34,3 +34,10 @@ test('imports never overwrite or self-approve',()=>{
  assert.ok(y.error)
  assert.ok(reviewImport(JSON.stringify([races[0]]),races)[0].error)
 })
+test('thirty sourced entries include all grids and preserve classifications',()=>{
+ assert.deepEqual(races.map(r=>r.round),Array.from({length:30},(_,i)=>i+1))
+ assert.ok(races.every(r=>r.grid>0&&r.source.startsWith('https://')&&r.review==='Final'))
+ assert.deepEqual(races.filter(r=>r.status!=='Classified').map(r=>[r.round,r.status]),[[20,'NC'],[21,'DNF'],[25,'NC'],[27,'NC']])
+ assert.equal(races[2].finish,7)
+ assert.equal(races[2].rookie,2)
+})

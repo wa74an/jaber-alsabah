@@ -19,6 +19,15 @@ try{
  await page.waitForTimeout(1500)
  console.log('Layout',name,await page.evaluate(()=>[document.body.scrollWidth,document.querySelector('h1').innerText,document.querySelectorAll('tbody tr').length,Array.from(document.querySelectorAll('a[href^="#"]')).filter(a=>a.hash&&!document.getElementById(a.hash.slice(1))).length]))
  assert.equal(await page.locator('tbody tr').count(),30)
+ assert.equal(await page.evaluate(()=>document.body.scrollWidth<=innerWidth&&Array.from(document.querySelectorAll('a[href^="#"]')).every(a=>!a.hash||!!document.getElementById(a.hash.slice(1)))),true)
+ if(width<500){
+ await page.getByLabel('Open menu').click({timeout:3500})
+ await page.locator('a[href="#results"]:visible').click({timeout:3500})
+ await page.waitForTimeout(400)
+ assert.equal(new URL(page.url()).hash,'#results')
+ await page.evaluate(()=>{window.scrollTo(0,0);history.replaceState(null,'','/')})
+ await page.waitForTimeout(500)
+ }
  await page.evaluate(()=>{document.querySelector('video')?.pause()})
  if(name!=='android')await page.screenshot({path:'public/check-'+name+'.jpg',quality:85})
  await page.evaluate(()=>document.querySelector('#results').scrollIntoView())
@@ -37,9 +46,11 @@ try{
  writeFileSync(file+'.html','<meta name="robots" content="noindex"><img src="data:image/jpeg;base64,'+readFileSync(file+'.jpg').toString('base64')+'">')
  }
  await page.evaluate(()=>{document.body.innerHTML='<div id="fixture"></div>'})
+ await page.evaluate(()=>{window.process={env:{NODE_ENV:'production'}}})
  await page.addScriptTag({content:bundle.outputFiles[0].text})
  const click=name=>page.getByRole('button',{name,exact:true}).first().click({timeout:4000})
  await page.getByText('Welcome, Jaber').waitFor({timeout:4000})
+ await page.screenshot({path:'public/check-studio.jpg',quality:85})
  console.log('Seed validated and mobile studio rendered')
  await click('Edit profile')
  await page.locator('#headline').fill('Fixture test')

@@ -1,6 +1,6 @@
 'use client';
 import {useState} from 'react'
-import {stats} from '../lib/model.mjs'
+
 import { motion } from 'framer-motion';
 
 
@@ -13,11 +13,11 @@ export default function Results({results}) {
  const [choice,setChoice]=useState('')
  const selected=series.includes(choice)?choice:series[0]
  const rows=results.filter(r=>r.season===year&&r.series===selected).sort((a,b)=>a.round-b.round)
- const t=stats(rows)
+ const podiums=rows.filter(r=>r.finish>0&&r.finish<=3).sort((a,b)=>a.finish-b.finish||a.round-b.round)
  return (
     <section
       id="results"
-      className="relative py-20 md:py-44 overflow-hidden"
+      className="relative py-12 md:py-20 overflow-hidden"
       style={{ background: 'var(--blue-mid)' }}
     >
       <div
@@ -43,15 +43,21 @@ export default function Results({results}) {
         >
           <span className="block w-10 h-px" style={{ background: 'var(--pink)' }} />
           <span className="font-mono-label" style={{ color: 'var(--pink)' }}>
-            02 — Race Results
+            02 — Race highlights
           </span>
         </motion.div>
- <div className="filters"><select aria-label="Season" value={year} onChange={e=>setYear(Number(e.target.value))}>{seasons.map(y=><option key={y}>{y}</option>)}</select>
- <select aria-label="Championship" value={selected} onChange={e=>setChoice(e.target.value)}>{series.map(y=><option key={y}>{y}</option>)}</select></div>
- <h2 className="font-display text-5xl md:text-7xl my-6">{rows.filter(x=>x.finish===1).map(x=>x.circuit).join(' / ')||selected}</h2>
- <p>Overall · {t.wins} wins · {t.podiums} podiums · {t.points??'—'} pts</p>
- <p>Rookie / class · {t.classWins} wins · {t.classPodiums} podiums · {t.classPoints??'—'} pts</p>
- {year===2026&&selected==='British F4'&&<a className="inline-block py-4 underline" href="https://fiaformula4.com/standings/">Championship P11 · Rookie Cup P3</a>}
+ <div className="filters">
+ {seasons.length>1&&<select aria-label="Season" value={year} onChange={e=>setYear(Number(e.target.value))}>{seasons.map(y=><option key={y}>{y}</option>)}</select>}
+ {series.length>1&&<select aria-label="Championship" value={selected} onChange={e=>setChoice(e.target.value)}>{series.map(y=><option key={y}>{y}</option>)}</select>}
+ </div>
+ <h2 className="font-display text-5xl md:text-7xl mb-6 uppercase">{year} / {selected}</h2>
+ <div className="podiums">
+ {podiums.map(r=><a key={r.round} href={r.source} className="podium" data-place={r.finish}>
+ <strong className="font-display">P{r.finish}</strong><span>{r.circuit}</span><small>Race {r.race}</small>
+ </a>)}
+ </div>
+ <details key={year+selected} className="archive">
+ <summary>Full season results ({rows.length})</summary>
  <table className="timing"><thead><tr>{['Round','Circuit','Grid','Overall','Class','Points','Source'].map(s=><th key={s}>{s}</th>)}</tr></thead>
  <tbody>{rows.map(r=><tr key={r.round}><td>R{r.round}</td><td>{r.circuit} · Race {r.race}<small>{r.date} · {r.team} #{r.number}</small></td>
  <td data-label="Grid">{r.gridSource?<a href={r.gridSource}>{r.grid}</a>:r.grid??'—'}</td><td data-label="Overall" className={r.finish===1?'winner':''}>{r.finish?'P'+r.finish:r.status}</td>
@@ -59,4 +65,4 @@ export default function Results({results}) {
  <td><a href={r.source}>Result</a><small>Verified {r.verified}</small></td></tr>)}</tbody></table>
  <p className="mt-5 text-sm">NC = not classified · DNF = did not finish · — = unavailable or not applicable</p>
  {year===2026&&selected==='British F4'&&<a className="inline-block py-4 underline" href="https://www.tsl-timing.com/file/?f=TOCA%2F2026%2F264103ptsbf4.pdf">Season points sheet</a>}
- </div></section>)}
+ </details></div></section>)}

@@ -77,12 +77,12 @@ export default function About({driver,bio,tags,stats}) {
             whileInView="visible"
             viewport={{ once: true }}
             variants={wipe}
-            className="relative"
+            className="relative w-full max-w-[508px] mx-auto"
           >
             <img
               src={driver.portrait} loading="lazy"
               alt="Driver portrait"
-              className="w-full h-[55vh] md:h-[80vh] object-cover"
+              className="w-full h-auto max-w-[508px] mx-auto"
             />
             <div
               className="absolute -bottom-4 -right-4 w-full h-full pointer-events-none"

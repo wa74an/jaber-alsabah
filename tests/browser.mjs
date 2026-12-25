@@ -32,7 +32,18 @@ try{
  if(name!=='android')await page.screenshot({path:'public/check-'+name+'.jpg',quality:85})
  await page.evaluate(()=>document.querySelector('#results').scrollIntoView())
  await page.waitForTimeout(1100)
+ assert.equal(await page.locator('.podium:visible').count(),5)
+ assert.equal(await page.locator('tbody tr:visible').count(),0)
  if(name!=='android')await page.screenshot({path:'public/check-results-'+name+'.jpg',quality:85})
+ await page.locator('.archive summary').click()
+ assert.equal(await page.locator('tbody tr:visible').count(),30)
+ await page.locator('.archive summary').click()
+ await page.evaluate(()=>document.querySelector('.photo-grid').scrollIntoView({block:'center'}))
+ await page.waitForTimeout(1200)
+ await page.locator('.photo-grid img').evaluateAll(images=>Promise.all(images.map(img=>img.decode())))
+ if(name!=='android')await page.screenshot({path:'public/check-gallery-'+name+'.jpg',quality:85})
+ await page.locator('.photo-grid button').first().click()
+ await page.keyboard.press('Escape')
  }
  const res=await page.request.post(host+'/api/studio',{data:{action:'publish',version:1}})
  assert.equal(res.status(),403)
@@ -41,7 +52,7 @@ try{
  await page.waitForURL('**/login')
  console.log('Anonymous dashboard, media and publication denied')
  const bundle=await build({stdin:{contents:"import React from 'react'; import {createRoot} from 'react-dom/client';import Studio from './app/admin/Studio';import {seed} from './data/content';import {validate} from './lib/model.mjs';if(validate(seed))throw Error(validate(seed));createRoot(document.getElementById('fixture')).render(<Studio initial={{draft:seed,version:1,history:[]}}/>)",resolveDir:process.cwd(),loader:'jsx'},bundle:true,loader:{'.js':'jsx'},write:false,jsx:'automatic',define:{'process.env.NODE_ENV':'"production"'}})
- for(const id of ['mobile','results-mobile','desktop','results-desktop']){
+ for(const id of ['gallery-mobile','gallery-desktop','mobile','results-mobile','desktop','results-desktop']){
  const file='public/check-'+id
  writeFileSync(file+'.html','<meta name="robots" content="noindex"><img src="data:image/jpeg;base64,'+readFileSync(file+'.jpg').toString('base64')+'">')
  }

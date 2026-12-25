@@ -1,53 +1,11 @@
 'use client';
 import Image from 'next/image'
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 
 
-const spanClass = {
-  tall: 'row-span-2',
-  wide: 'col-span-2',
-  normal: '',
-};
-
 export default function Gallery({gallery}) {
-  const sectionRef = useRef(null);
-  const itemsRef = useRef([]);
   const [open, setOpen] = useState(null);
-
-  useEffect(() => {
-    let ctx;
-    (async () => {
-      const gsapMod = (await import('gsap')).default;
-      const ST = (await import('gsap/ScrollTrigger')).ScrollTrigger;
-      gsapMod.registerPlugin(ST);
-
-      ctx = gsapMod.context(() => {
-        itemsRef.current.forEach((el) => {
-          if (!el) return;
-          const img = el.querySelector('img');
-          gsapMod.fromTo(
-            img,
-            { y: -30 },
-            {
-              y: 30,
-              ease: 'none',
-              scrollTrigger: {
-                trigger: el,
-                start: 'top bottom',
-                end: 'bottom top',
-                scrub: true,
-              },
-            },
-          );
-        });
-      }, sectionRef);
-    })();
-
-    return () => {
-      if (ctx) ctx.revert();
-    };
-  }, []);
 
   useEffect(() => {
     const onKey = (e) => {
@@ -60,7 +18,7 @@ export default function Gallery({gallery}) {
   return (
     <section
       id="gallery"
-      ref={sectionRef}
+      
       className="relative py-20 md:py-44 overflow-hidden"
     >
       <div className="max-w-[1600px] mx-auto px-6 md:px-12">
@@ -84,32 +42,13 @@ export default function Gallery({gallery}) {
           ON / <span style={{ color: 'var(--pink)' }}>TRACK</span>
         </h2>
 
-        <div className="grid grid-cols-2 md:grid-cols-3 gap-3 md:gap-6 md:[grid-auto-rows:260px] [grid-auto-rows:180px]">
-          {gallery.map((g, i) => (
-            <motion.button
-              key={i}
-              ref={(el) => {itemsRef.current[i] = el}}
-              data-hover
-              onClick={() => setOpen(g)}
-              initial={{ clipPath: 'inset(0 0 100% 0)' }}
-              whileInView={{ clipPath: 'inset(0 0 0% 0)' }}
-              viewport={{ once: true, margin: '-50px' }}
-              transition={{ duration: 0.9, delay: (i % 3) * 0.1, ease: [0.22, 1, 0.36, 1] }}
-              className={`relative group overflow-hidden ${spanClass[g.span]}`}
-              style={{ height: g.span === 'tall' ? '100%' : '100%' }}
-            >
-              <Image width={1200} height={900} unoptimized={g.src.startsWith('/media/')} sizes="(max-width:768px) 100vw, 55vw"
-                loading="lazy" src={g.src}
-                alt={g.alt}
-                className="absolute inset-0 w-full h-[120%] object-cover transition-transform duration-700 group-hover:scale-105"
-              />
-              <div
-                className="absolute inset-0 transition-opacity duration-500 opacity-0 group-hover:opacity-100"
-                style={{
-                  boxShadow: 'inset 0 0 80px rgba(30,79,194,0.6)',
-                }}
-              />
-            <span className="absolute bottom-0 left-0 w-full text-left p-3 bg-gradient-to-t from-black text-sm">{g.alt} {g.date}</span></motion.button>
+        <div className="photo-grid">
+          {gallery.map((g,i)=>(
+            <button key={i} onClick={()=>setOpen(g)} className="relative overflow-hidden" data-shape={g.src.startsWith("/media/")?g.span:"original"} aria-label={'View '+g.alt}>
+              <Image fill unoptimized={g.src.startsWith('/media/')} sizes="(max-width: 760px) 85vw, (max-width: 1023px) 90vw, 20vw"
+                src={g.src} alt={g.alt} className="object-cover"
+                style={{objectPosition:g.src.endsWith('cockpit.jpg')?'80% 40%':g.src.endsWith('racing.jpg')?'50% 60%':'center'}}/>
+            </button>
           ))}
         </div>
       </div>
@@ -133,8 +72,9 @@ export default function Gallery({gallery}) {
               transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
               src={open.src}
               alt={open.alt}
-              className="max-w-full max-h-full object-contain"
+              className="max-w-full max-h-[76svh] object-contain"
             />
+            <p className="absolute bottom-5 px-6 text-center">{open.alt} {open.date}</p>
           </motion.div>
         )}
       </AnimatePresence>

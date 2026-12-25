@@ -42,7 +42,7 @@ export default function Video({driver}) {
           className="block relative max-w-3xl mx-auto group"
         >
           <div
-            className="relative aspect-video overflow-hidden border"
+            className="relative aspect-[3/2] overflow-hidden border"
             style={{
               borderColor: 'var(--pink)',
               background: 'var(--blue-deep)',
@@ -51,19 +51,19 @@ export default function Video({driver}) {
             <img
               src="/images/racing.jpg"
               alt="Highlight reel"
-              className="absolute inset-0 w-full h-full object-cover opacity-50 group-hover:opacity-70 group-hover:scale-105 transition-all duration-700"
+              className="absolute inset-0 w-full h-full object-cover object-[50%_60%] opacity-90 group-hover:opacity-100 transition-all duration-700"
             />
-            <div className="absolute inset-0 flex flex-col items-center justify-center gap-5">
+            <div className="absolute inset-x-0 bottom-0 flex items-center gap-4 p-4 bg-gradient-to-t from-[#060d1f] to-transparent">
               <div
-                className="w-20 h-20 rounded-full flex items-center justify-center transition-transform duration-300 group-hover:scale-110"
+                className="w-11 h-11 rounded-full flex items-center justify-center transition-transform duration-300 group-hover:scale-110"
                 style={{ background: 'var(--pink)' }}
               >
                 <svg width="28" height="28" viewBox="0 0 24 24" fill="white">
                   <path d="M8 5v14l11-7z" />
                 </svg>
               </div>
-              <div className="text-center">
-                <div className="font-display tracking-wide text-2xl md:text-3xl">
+              <div className="text-left">
+                <div className="font-display tracking-wide text-lg md:text-2xl">
                   Watch on Instagram
                 </div>
                 <div className="font-mono-label mt-2" style={{ color: 'var(--grey-light)' }}>

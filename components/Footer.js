@@ -1,7 +1,7 @@
 'use client';
-import { driver, management } from '../data/content';
+const management={name:'BEULT',url:'https://beult.net'}
 
-export default function Footer() {
+export default function Footer({driver}) {
   return (
     <footer className="relative">
       <div className="h-px w-full" style={{ background: 'var(--pink)' }} />

@@ -1,6 +1,6 @@
 'use client';
 import { motion } from 'framer-motion';
-import { bio, tags, stats, driver } from '../data/content';
+
 
 const wipe = {
   hidden: { clipPath: 'inset(0 0 100% 0)' },
@@ -10,7 +10,7 @@ const wipe = {
   },
 };
 
-export default function About() {
+export default function About({driver,bio,tags,stats}) {
   return (
     <section id="about" className="relative py-20 md:py-44 overflow-hidden">
       <div className="max-w-[1600px] mx-auto px-6 md:px-12">
@@ -80,8 +80,8 @@ export default function About() {
             className="relative"
           >
             <img
-              src="/images/garage.jpg"
-              alt="Jaber AlSabah in garage"
+              src={driver.portrait} loading="lazy"
+              alt="Driver portrait"
               className="w-full h-[55vh] md:h-[80vh] object-cover"
             />
             <div

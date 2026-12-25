@@ -1,8 +1,8 @@
 'use client';
 import { motion } from 'framer-motion';
-import { management } from '../data/content';
 
-export default function Partner() {
+
+export default function Partner({contact,settings,partners}) {
   return (
     <section
       id="partner"
@@ -43,10 +43,10 @@ export default function Partner() {
           className="max-w-xl mx-auto text-base md:text-lg mb-12"
           style={{ color: 'var(--grey-light)' }}
         >
-          Open to commercial partnerships, sponsorship, and brand collaborations across the 2026 season and beyond.
+          For partnership and media enquiries, contact the team.
         </motion.p>
 
-        <motion.span
+        <motion.a href={"mailto:"+contact.email}
           initial={{ opacity: 0, y: 14 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
@@ -54,34 +54,9 @@ export default function Partner() {
           className="inline-block font-mono-label px-8 py-4 border"
           style={{ borderColor: 'var(--pink)', color: 'var(--pink)' }}
         >
-          Get in touch
-        </motion.span>
+          {settings.button}
+        </motion.a>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-4 md:gap-6 mt-20">
-          {[0, 1, 2].map((i) => (
-            <motion.div
-              key={i}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.6, delay: 0.1 * i }}
-              data-hover
-              className="group h-32 flex items-center justify-center border transition-all duration-500 hover:border-[#E8005A]"
-              style={{
-                borderColor: 'rgba(30,79,194,0.3)',
-                background: 'rgba(14,30,69,0.3)',
-              }}
-            >
-              <span
-                className="font-mono-label transition-colors group-hover:text-[#E8005A]"
-                style={{ color: 'var(--grey-steel)' }}
-              >
-                Your Brand Here
-              </span>
-            </motion.div>
-          ))}
-        </div>
-      </div>
-    </section>
-  );
-}
+        {contact.phone&&<a className="block p-4" href={'tel:'+contact.phone}>{contact.phone}</a>}
+ {contact.social&&<a className="block p-4" href={contact.social}>More links ↗</a>}
+ <div className="flex flex-wrap justify-center gap-8 mt-8">{partners.map((p,i)=><a href={p.link} key={i}><img className="h-16 max-w-44 object-contain" src={p.logo} alt={p.name}/></a>)}</div></div></section>)}

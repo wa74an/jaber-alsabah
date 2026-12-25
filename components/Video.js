@@ -1,8 +1,8 @@
 'use client';
 import { motion } from 'framer-motion';
-import { driver } from '../data/content';
 
-export default function Video() {
+
+export default function Video({driver}) {
   return (
     <section
       id="video"
@@ -76,7 +76,7 @@ export default function Video() {
             className="font-mono-label text-center mt-6"
             style={{ color: 'var(--grey-steel)' }}
           >
-            Donington Park · Race Weekend · 2026
+            {driver.name} · Instagram
           </p>
         </motion.a>
       </div>

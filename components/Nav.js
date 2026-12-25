@@ -1,16 +1,11 @@
 'use client';
 import { useEffect, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { driver } from '../data/content';
 
-const links = [
-  { href: '#about', label: 'About' },
-  { href: '#results', label: 'Results' },
-  { href: '#gallery', label: 'Gallery' },
-  { href: '#partner', label: 'Partner' },
-];
 
-export default function Nav() {
+
+
+export default function Nav({driver,links}) {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
 
@@ -39,15 +34,15 @@ export default function Nav() {
             : 'bg-transparent'
         }`}
       >
-        <div className="max-w-[1600px] mx-auto px-5 md:px-12 py-4 md:py-5 flex items-center justify-between">
+        <div className="max-w-[1600px] mx-auto px-5 lg:px-12 py-4 lg:py-5 flex items-center justify-between">
           <a href="#" className="flex items-center gap-3" data-hover>
-            <span className="font-display text-xl md:text-2xl tracking-wider">{driver.monogram}</span>
+            <span className="font-display text-xl lg:text-2xl tracking-wider">{driver.monogram}</span>
             <span className="font-mono-label" style={{ color: 'var(--pink)' }}>
               #{driver.carNumber}
             </span>
           </a>
 
-          <div className="hidden md:flex items-center gap-8">
+          <div className="hidden lg:flex items-center gap-8">
             {links.map((l) => (
               <a
                 key={l.href}
@@ -69,10 +64,10 @@ export default function Nav() {
             </a>
           </div>
 
-          <button
+          <a href={driver.instagram} className="lg:hidden font-mono-label p-3">Instagram ↗</a><button aria-expanded={open}
             aria-label={open ? 'Close menu' : 'Open menu'}
             onClick={() => setOpen((v) => !v)}
-            className="md:hidden flex flex-col justify-center items-end w-9 h-9 gap-[5px]"
+            className="lg:hidden flex flex-col justify-center items-end w-11 h-11 gap-[5px]"
           >
             <span
               className="block h-px transition-all duration-300"
@@ -109,7 +104,7 @@ export default function Nav() {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.3 }}
-            className="fixed inset-0 z-40 md:hidden flex flex-col items-start justify-center gap-8 px-8"
+            className="fixed inset-0 z-40 lg:hidden flex flex-col items-start justify-start gap-2 px-8 pt-24 pb-8 overflow-y-auto"
             style={{ background: 'rgba(6,13,31,0.97)', backdropFilter: 'blur(12px)' }}
           >
             {links.map((l, i) => (
@@ -121,7 +116,7 @@ export default function Nav() {
                 animate={{ opacity: 1, x: 0 }}
                 transition={{ delay: 0.1 + i * 0.05 }}
                 className="font-display tracking-tight"
-                style={{ fontSize: 'clamp(2.5rem, 12vw, 4rem)' }}
+                style={{ fontSize: 'clamp(1.6rem, 6vh, 3rem)' }}
               >
                 {l.label}
               </motion.a>

@@ -1,18 +1,6 @@
 import './globals.css';
 
-export const metadata = {
-  title: 'Jaber AlSabah · F4 Driver',
-  description:
-    "Official site of Jaber AlSabah — Kuwaiti driver, Wera Tools F4 British Championship, Xcel Motorsport. Rookie P1.",
-  metadataBase: new URL('https://jab3ralsabah.com'),
-  openGraph: {
-    title: 'Jaber AlSabah · F4 Driver',
-    description: 'Kuwaiti F4 driver. Rookie P1. #83.',
-    url: 'https://jab3ralsabah.com',
-    siteName: 'Jaber AlSabah',
-    type: 'website',
-  },
-};
+
 
 export default function RootLayout({ children }) {
   return (

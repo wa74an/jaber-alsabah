@@ -1,18 +1,20 @@
 'use client';
+import {useState} from 'react'
+import {stats} from '../lib/model.mjs'
 import { motion } from 'framer-motion';
-import { results } from '../data/content';
 
-const wipe = {
-  hidden: { clipPath: 'inset(0 0 100% 0)', opacity: 0 },
-  visible: (i) => ({
-    clipPath: 'inset(0 0 0% 0)',
-    opacity: 1,
-    transition: { duration: 0.9, delay: i * 0.12, ease: [0.22, 1, 0.36, 1] },
-  }),
-};
 
-export default function Results() {
-  return (
+
+
+export default function Results({results}) {
+ const seasons=[...new Set(results.map(x=>x.season))].sort((a,b)=>b-a)
+ const [year,setYear]=useState(seasons[0])
+ const series=[...new Set(results.filter(x=>x.season===year).map(x=>x.series))]
+ const [choice,setChoice]=useState('')
+ const selected=series.includes(choice)?choice:series[0]
+ const rows=results.filter(r=>r.season===year&&r.series===selected).sort((a,b)=>a.round-b.round)
+ const t=stats(rows)
+ return (
     <section
       id="results"
       className="relative py-20 md:py-44 overflow-hidden"
@@ -44,94 +46,17 @@ export default function Results() {
             02 — Race Results
           </span>
         </motion.div>
-
-        <h2
-          className="font-display leading-[0.9] mb-16 md:mb-24"
-          style={{ fontSize: 'clamp(3.5rem, 10vw, 9rem)' }}
-        >
-          2026 /{' '}
-          <span style={{ color: 'var(--pink)' }}>SEASON</span>
-        </h2>
-
-        <div className="space-y-1">
-          {results.map((r, i) => (
-            <motion.div
-              key={i}
-              custom={i}
-              initial="hidden"
-              whileInView="visible"
-              viewport={{ once: true, margin: '-80px' }}
-              variants={wipe}
-              data-hover
-              className="group relative grid grid-cols-12 gap-3 md:gap-8 items-start md:items-center py-7 md:py-10 border-b transition-colors hover:bg-white/[0.02]"
-              style={{
-                borderColor: 'rgba(200,212,232,0.08)',
-                borderLeft: r.highlight ? '3px solid var(--pink)' : '3px solid transparent',
-                paddingLeft: r.highlight ? '1rem' : '0',
-              }}
-            >
-              <div className="col-span-4 md:col-span-2">
-                <div
-                  className="font-display leading-none"
-                  style={{
-                    fontSize: 'clamp(2.75rem, 9vw, 5.5rem)',
-                    color: r.highlight ? 'var(--pink)' : 'var(--white)',
-                  }}
-                >
-                  {r.position}
-                </div>
-                <div
-                  className="font-mono-label mt-2"
-                  style={{ color: 'var(--grey-steel)', fontSize: '0.65rem' }}
-                >
-                  {r.label}
-                </div>
-              </div>
-
-              <div className="col-span-8 md:col-span-8">
-                <div
-                  className="font-display tracking-wide mb-2"
-                  style={{ fontSize: 'clamp(1.05rem, 2.5vw, 2rem)', fontWeight: 700 }}
-                >
-                  {r.event}
-                </div>
-                <div
-                  className="leading-snug"
-                  style={{ color: 'var(--grey-light)', fontSize: 'clamp(0.8rem, 1.6vw, 1rem)' }}
-                >
-                  {r.detail}
-                </div>
-                {r.badge && (
-                  <span
-                    className="md:hidden inline-block font-mono-label px-2.5 py-1 border mt-3"
-                    style={{ borderColor: 'var(--pink)', color: 'var(--pink)', fontSize: '0.6rem' }}
-                  >
-                    {r.badge}
-                  </span>
-                )}
-              </div>
-
-              <div className="hidden md:flex col-span-2 justify-end">
-                {r.badge && (
-                  <span
-                    className="font-mono-label px-3 py-1.5 border"
-                    style={{ borderColor: 'var(--pink)', color: 'var(--pink)' }}
-                  >
-                    {r.badge}
-                  </span>
-                )}
-              </div>
-            </motion.div>
-          ))}
-        </div>
-
-        <p
-          className="font-mono-label text-right mt-10"
-          style={{ color: 'var(--grey-steel)' }}
-        >
-          Season ongoing · More results to follow
-        </p>
-      </div>
-    </section>
-  );
-}
+ <div className="filters"><select aria-label="Season" value={year} onChange={e=>setYear(Number(e.target.value))}>{seasons.map(y=><option key={y}>{y}</option>)}</select>
+ <select aria-label="Championship" value={selected} onChange={e=>setChoice(e.target.value)}>{series.map(y=><option key={y}>{y}</option>)}</select></div>
+ <h2 className="font-display text-5xl md:text-7xl my-6">{rows.filter(x=>x.finish===1).map(x=>x.circuit).join(' / ')||selected}</h2>
+ <p>Overall · {t.wins} wins · {t.podiums} podiums · {t.points??'—'} pts</p>
+ <p>Rookie / class · {t.classWins} wins · {t.classPodiums} podiums · {t.classPoints??'—'} pts</p>
+ {year===2026&&selected==='British F4'&&<a className="inline-block py-4 underline" href="https://fiaformula4.com/standings/">Championship P11 · Rookie Cup P3 ↗</a>}
+ <table className="timing"><thead><tr>{['Round','Circuit','Grid','Overall','Class','Points','Source'].map(s=><th key={s}>{s}</th>)}</tr></thead>
+ <tbody>{rows.map(r=><tr key={r.round}><td>R{r.round}</td><td>{r.circuit} · Race {r.race}<small>{r.date} · {r.team} #{r.number}</small></td>
+ <td data-label="Grid">{r.grid??'—'}</td><td data-label="Overall" className={r.finish===1?'winner':''}>{r.finish?'P'+r.finish:r.status}</td>
+ <td data-label="Class">{r.rookie?'P'+r.rookie:'—'}</td><td data-label="Points">{r.points??'—'}</td>
+ <td><a href={r.source}>Result ↗</a><small>Verified {r.verified}</small></td></tr>)}</tbody></table>
+ <p className="mt-5 text-sm">NC = not classified · DNF = did not finish · — = unavailable or not applicable</p>
+ {year===2026&&selected==='British F4'&&<a className="inline-block py-4 underline" href="https://www.tsl-timing.com/file/?f=TOCA%2F2026%2F264103ptsbf4.pdf">Season points sheet ↗</a>}
+ </div></section>)}

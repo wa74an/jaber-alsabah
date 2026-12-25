@@ -1,7 +1,7 @@
 'use client';
 import { useEffect, useRef, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { gallery } from '../data/content';
+
 
 const spanClass = {
   tall: 'row-span-2',
@@ -9,7 +9,7 @@ const spanClass = {
   normal: '',
 };
 
-export default function Gallery() {
+export default function Gallery({gallery}) {
   const sectionRef = useRef(null);
   const itemsRef = useRef([]);
   const [open, setOpen] = useState(null);
@@ -86,8 +86,8 @@ export default function Gallery() {
         <div className="grid grid-cols-2 md:grid-cols-3 gap-3 md:gap-6 md:[grid-auto-rows:260px] [grid-auto-rows:180px]">
           {gallery.map((g, i) => (
             <motion.button
-              key={g.src}
-              ref={(el) => (itemsRef.current[i] = el)}
+              key={i}
+              ref={(el) => {itemsRef.current[i] = el}}
               data-hover
               onClick={() => setOpen(g)}
               initial={{ clipPath: 'inset(0 0 100% 0)' }}
@@ -98,7 +98,7 @@ export default function Gallery() {
               style={{ height: g.span === 'tall' ? '100%' : '100%' }}
             >
               <img
-                src={g.src}
+                loading="lazy" src={g.src}
                 alt={g.alt}
                 className="absolute inset-0 w-full h-[120%] object-cover transition-transform duration-700 group-hover:scale-105"
               />
@@ -108,7 +108,7 @@ export default function Gallery() {
                   boxShadow: 'inset 0 0 80px rgba(30,79,194,0.6)',
                 }}
               />
-            </motion.button>
+            <span className="absolute bottom-0 left-0 w-full text-left p-3 bg-gradient-to-t from-black text-sm">{g.alt} {g.date}</span></motion.button>
           ))}
         </div>
       </div>

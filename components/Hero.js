@@ -1,6 +1,6 @@
 'use client';
 import { motion } from 'framer-motion';
-import { driver, tagline } from '../data/content';
+
 
 const charVariants = {
   hidden: { y: '110%', opacity: 0 },
@@ -13,7 +13,7 @@ const charVariants = {
 
 function SplitText({ text, baseDelay = 0 }) {
   return (
-    <span className="inline-flex overflow-hidden">
+    <span className="inline-flex whitespace-pre overflow-hidden">
       {text.split('').map((c, i) => (
         <span key={i} className="inline-block overflow-hidden">
           <motion.span
@@ -31,20 +31,20 @@ function SplitText({ text, baseDelay = 0 }) {
   );
 }
 
-export default function Hero() {
+export default function Hero({driver,tagline}) {
   return (
     <section className="relative w-full min-h-[100svh] h-screen overflow-hidden">
       <div className="absolute inset-0">
-        <video
+        {driver.hero ? <img src={driver.hero} alt="" className="w-full h-full object-cover"/> : <video
           src="/images/hero.mp4"
           autoPlay
           muted
           loop
           playsInline
-          preload="auto"
+          preload="metadata"
           poster="/images/ontrack.jpg"
           className="w-full h-full object-cover"
-        />
+        />}
         <div
           className="absolute inset-0 pointer-events-none"
           style={{
@@ -65,7 +65,7 @@ export default function Hero() {
           lineHeight: 0.85,
         }}
       >
-        83
+        {driver.number}
       </div>
 
       {/* Right edge pink line */}
@@ -87,13 +87,13 @@ export default function Hero() {
         >
           <span className="block w-10 h-px" style={{ background: 'var(--pink)' }} />
           <span className="font-mono-label text-grey-light" style={{ color: 'var(--grey-light)' }}>
-            {driver.series} · {driver.team}
+            {[driver.series,driver.team].filter(Boolean).join(' · ')||driver.nationality+' · #'+driver.number}
           </span>
         </motion.div>
 
         <h1
           className="font-display leading-[0.85] tracking-tight"
-          style={{ fontSize: 'clamp(3.5rem, 14vw, 16rem)' }}
+          style={{ fontSize: Math.min(14,140/Math.max(driver.firstName.length,driver.lastName.length))+'vw' }}
         >
           <span className="block">
             <SplitText text={driver.firstName} />
